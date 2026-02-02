@@ -9,11 +9,11 @@ const medals = [
 ];
 
 function App() {
-  const [countries, setCountries] = useState([
-    { id: 1, name: 'United States', gold: 2 },
-    { id: 2, name: 'China', gold: 3 },
-    { id: 3, name: 'France', gold: 0 },
-  ])
+const [countries, setCountries] = useState([
+  { id: 1, name: "United States", gold: 2, silver: 2, bronze: 3 },
+  { id: 2, name: "China", gold: 3, silver: 1, bronze: 0 },
+  { id: 3, name: "France", gold: 0, silver: 2, bronze: 2 },
+]);
 
   function deleteCountry(id) {
     setCountries((currentCountries) => 
@@ -21,19 +21,42 @@ function App() {
     )
   }
 
+  function updateMedalCount(countryId, medalType, change) {
+    setCountries((currentCountries) =>
+      currentCountries.map((country) =>
+        country.id === countryId
+          ? { ...country, [medalType]: Math.max(0, country[medalType] + change) }
+          : country
+      )
+    );
+  }
+
+  function getTotalMedalCount() {
+    return countries.reduce((total, country) => 
+      total + country.gold + country.silver + country.bronze, 0);
+  }
+
   return (
-    <main className="app">
-      {countries.map((country) => (
-        <Country 
-          key={country.id}
-          id={country.id}
-          name={country.name}
-          gold={country.gold}
-          medals={medals}
-          onDelete={deleteCountry}
-        />
-      ))}
-    </main>
+    <>
+      <div className="total-medals-header">
+        <h1>Total Medals: {getTotalMedalCount()}</h1>
+      </div>
+      <main className="app">
+        {countries.map((country) => (
+          <Country 
+            key={country.id}
+            id={country.id}
+            name={country.name}
+            gold={country.gold}
+            silver={country.silver}
+            bronze={country.bronze}
+            medals={medals}
+            onDelete={deleteCountry}
+            onUpdateMedal={updateMedalCount}
+          />
+        ))}
+      </main>
+    </>
   )
 }
 
