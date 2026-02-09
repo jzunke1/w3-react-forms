@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 import Country from './components/Country'
+import NewCountry from './components/NewCountry'
 
 const medals = [
   { id: 1, name: "gold" },
@@ -20,6 +21,17 @@ const [countries, setCountries] = useState([
       currentCountries.filter((country) => country.id !== id)
     )
   }
+
+    function addCountry(countryName) {
+      const newCountry = {
+        id: countries.length > 0 ? Math.max(...countries.map(c => c.id)) + 1 : 1,
+        name: countryName,
+        gold: 0,
+        silver: 0,
+        bronze: 0,
+      }
+      setCountries((currentCountries) => [...currentCountries, newCountry])
+    }
 
   function updateMedalCount(countryId, medalType, change) {
     setCountries((currentCountries) =>
@@ -56,6 +68,7 @@ const [countries, setCountries] = useState([
           />
         ))}
       </main>
+      <NewCountry onAdd={addCountry} />
     </>
   )
 }
